@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonStart - Примеры кода</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #fef9e3 0%, #fde68a 100%);
+            color: #451a03;
+        }
+        .navbar {
+            background: #1e1b2e;
+            padding: 1rem 2rem;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo h1 {
+            color: #fcd34d;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #2d2a44;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-btn:hover {
+            background: #f59e0b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        h2 {
+            font-size: 2rem;
+            margin: 1rem 0;
+            border-left: 6px solid #eab308;
+            padding-left: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #0f172a;
+            color: #cffafe;
+            padding: 1rem;
+            border-radius: 20px;
+            font-family: monospace;
+            margin: 1rem 0;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 20px;
+            margin: 0.5rem 0;
+        }
+        .example-img {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .example-img img {
+            width: 200px;
+            height: 140px;
+            object-fit: cover;
+        }
+        .alert-btn {
+            background: #b45309;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        
+        /* НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ — НЕ СЛИВАЕТСЯ (такой же как на главной) */
+        footer {
+            background: #1e3c4c;  /* насыщенный сине-зеленый */
+            color: #f0f9ff;       /* очень светлый текст для контраста */
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 4px solid #ffb347;  /* теплая полоска для разделения */
+            box-shadow: 0 -6px 14px rgba(0,0,0,0.08);
+        }
+        
+        .footer-col h4 {
+            color: #ffcd94;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .footer-col p {
+            margin: 0.4rem 0;
+            line-height: 1.5;
+        }
+        
+        .footer-col a {
+            color: #ffe0b5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        
+        .footer-col a:hover {
+            color: #ffb347;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin-top: 0.8rem;
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            background: #2a5f7a;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background: #ffa559;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #1e2f3e;
+        }
+        
+        @media (max-width: 700px) {
+            .nav-container { flex-direction: column; }
+            footer { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo"><h1>🐍 PythonStart</h1></div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">🏠 Главная</a>
+            <a href="basics.html" class="nav-btn">📘 Основы</a>
+            <a href="examples.html" class="nav-btn">💡 Примеры</a>
+            <a href="resources.html" class="nav-btn">📚 Ресурсы</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>💡 Примеры готового кода с пояснениями</h2>
+
+    <div class="example-img">
+        <img src="original11.png" alt="Python лого" onerror="this.src='https://placehold.co/200x140/0f766e/white?text=Python'">
+    </div>
+
+    <div class="card">
+        <h3>🔢 Калькулятор двух чисел</h3>
+        <div class="code-block">
+a = float(input("Введите первое число: "))<br>
+b = float(input("Введите второе число: "))<br>
+print(f"Сумма: {a + b}")<br>
+print(f"Разность: {a - b}")<br>
+print(f"Произведение: {a * b}")<br>
+if b != 0:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(f"Деление: {a / b}")
+        </div>
+        <button class="alert-btn" onclick="alert('Попробуй запустить этот код в своей среде!')">▶️ Запустить идею</button>
+    </div>
+
+    <div class="card">
+        <h3>🔁 FizzBuzz игра</h3>
+        <div class="code-block">
+for i in range(1, 16):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if i % 3 == 0 and i % 5 == 0:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("FizzBuzz")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;elif i % 3 == 0:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("Fizz")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;elif i % 5 == 0:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("Buzz")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;else:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(i)
+        </div>
+        <div style="background-color: #fef3c7; padding: 1rem; border-radius: 16px; margin-top: 1rem;">
+            <strong>🧠 Объяснение:</strong> FizzBuzz — классическая задача для тренировки условий. Программа проходит числа от 1 до 15.<br><br>
+            • <code>%</code> — оператор остатка от деления. Если остаток равен 0, значит число делится нацело.<br>
+            • <code>i % 3 == 0 and i % 5 == 0</code> — число делится и на 3, и на 5 (то есть на 15). Выводим <strong>FizzBuzz</strong>.<br>
+            • <code>elif i % 3 == 0</code> — если делится только на 3, выводим <strong>Fizz</strong>.<br>
+            • <code>elif i % 5 == 0</code> — если делится только на 5, выводим <strong>Buzz</strong>.<br>
+            • <code>else</code> — иначе выводим само число.<br><br>
+            📌 <em>Результат:</em> 1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📝 Генератор пароля</h3>
+        <div class="code-block">
+import random<br>
+symbols = "abcdefghijklmnopqrstuvwxyz0123456789!@#$"<br>
+password = ''.join(random.choice(symbols) for _ in range(10))<br>
+print("Ваш пароль:", password)
+        </div>
+        <button class="alert-btn" onclick="alert('Сложный пароль — залог безопасности!')">🔒 Совет</button>
+    </div>
+
+    <!-- Список идей для практики -->
+    <div class="card">
+        <h3>🧠 Задачи для тренировки</h3>
+        <ul style="margin-left: 1.5rem;">
+            <li>Написать программу "Угадай число"</li>
+            <li>Посчитать количество гласных в строке</li>
+            <li>Создать список покупок с удалением</li>
+        </ul>
+    </div>
+</div>
+
+<!-- НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ (такой же как на главной) -->
+<footer>
+    <div class="footer-col">
+        <h4>🐍 PythonStart — помощь новичкам</h4>
+        <p>Все страницы работают, меню кликабельно</p>
+        <p>Email: <a href="mailto:agushatv103@gmail.com">agushatv103@gmail.com</a></p>
+        <p>Тел: +7 (915) 127-95-88</p>
+        <div class="social-links">
+            <a href="https://discord.gg/G4xXUdQWPm" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                📱 Discord
+            </a>
+            <a href="https://vk.com/id1091749088" target="_blank" rel="noopener noreferrer" aria-label="VK">
+                🎯 VK
+            </a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">✨ Простой старт в программирование ✨</p>
+    </div>
+</footer>
+
+</body>
+</html>

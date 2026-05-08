@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonStart - Полезные ресурсы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #14532d;
+        }
+        .navbar {
+            background: #064e3b;
+            padding: 1rem 2rem;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo h1 {
+            color: #facc15;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #0f5b4a;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-btn:hover {
+            background: #eab308;
+            color: #064e3b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        h2 {
+            font-size: 2rem;
+            margin: 1.5rem 0 1rem;
+            border-left: 6px solid #eab308;
+            padding-left: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .resource-card {
+            background: #fff7ed;
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .resource-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #cbd5e1;
+            text-align: left;
+        }
+        th {
+            background: #eab308;
+            color: #064e3b;
+        }
+        .alert-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .alert-btn:hover {
+            background: #047857;
+        }
+        .resource-link {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .resource-link:hover {
+            background: #047857;
+        }
+        .youtube-link {
+            color: #059669;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .youtube-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ — НЕ СЛИВАЕТСЯ (такой же как на главной) */
+        footer {
+            background: #1e3c4c;  /* насыщенный сине-зеленый */
+            color: #f0f9ff;       /* очень светлый текст для контраста */
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 4px solid #ffb347;  /* теплая полоска для разделения */
+            box-shadow: 0 -6px 14px rgba(0,0,0,0.08);
+        }
+        
+        .footer-col h4 {
+            color: #ffcd94;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .footer-col p {
+            margin: 0.4rem 0;
+            line-height: 1.5;
+        }
+        
+        .footer-col a {
+            color: #ffe0b5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        
+        .footer-col a:hover {
+            color: #ffb347;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin-top: 0.8rem;
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            background: #2a5f7a;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background: #ffa559;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #1e2f3e;
+        }
+        
+        @media (max-width: 700px) {
+            .nav-container { flex-direction: column; }
+            .card-grid { grid-template-columns: 1fr; }
+            footer { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo"><h1>🐍 PythonStart</h1></div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">🏠 Главная</a>
+            <a href="basics.html" class="nav-btn">📘 Основы</a>
+            <a href="examples.html" class="nav-btn">💡 Примеры</a>
+            <a href="resources.html" class="nav-btn">📚 Ресурсы</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📚 Лучшие ресурсы для изучения Python</h2>
+    
+    <div class="card-grid">
+        <div class="resource-card">
+            <img src="channels4_profile.jpg" alt="Онлайн курсы">
+            <h3>Stepik</h3>
+            <p>Курс "Поколение Python" — бесплатно, с задачами и автоматической проверкой.</p>
+            <button class="alert-btn" onclick="window.open('https://stepik.org/course/58852', '_blank')">🔗 Открыть Stepik</button>
+        </div>
+        <div class="resource-card">
+            <img src="2.jpg" alt="Книги">
+            <h3>Книги по Python</h3>
+            <p>"Укус Питона" — идеальная книга для начинающих. Читать онлайн бесплатно.</p>
+            <button class="alert-btn" onclick="window.open('https://coollib.net/b/751166-swaroop-chitlur-ukus-pitona', '_blank')">📖 Читать книгу</button>
+        </div>
+        <div class="resource-card">
+            <img src="3.png" alt="Практика">
+            <h3>Codewars</h3>
+            <p>Тысячи задач разного уровня сложности — прокачай свои навыки!</p>
+            <button class="alert-btn" onclick="window.open('https://www.codewars.com/', '_blank')">🧠 Тренироваться</button>
+        </div>
+    </div>
+
+    <!-- ТАБЛИЦА 1: YouTube (Работает) -->
+    <h2>📺 Полезные YouTube каналы</h2>
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Канал</th><th>Для кого</th><th>Особенность</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="https://www.youtube.com/channel/UCQfwKTJdCmiA6cXAY0PNRJw" target="_blank" class="youtube-link">🎥 Тимофей Хирьянов</a></td>
+                    <td>Новички</td>
+                    <td>Лекции МФТИ, глубокое понимание</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.youtube.com/channel/UClJzWfGWuGJL2t-3dYKcHTA" target="_blank" class="youtube-link">🎥 selfedu</a></td>
+                    <td>Начинающие</td>
+                    <td>Короткие и понятные уроки</td>
+                </tr>
+                <tr>
+                    <td><a href="https://www.youtube.com/channel/UCMcC_43zGHttf9bY-xJOTwA" target="_blank" class="youtube-link">🎥 Egoroff Channel</a></td>
+                    <td>Опыт 0→100</td>
+                    <td>Разборы задач и проекты</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ТАБЛИЦА 2: Документация (ССЫЛКИ ИСПРАВЛЕНЫ) -->
+    <h2>📖 Официальная документация и книги</h2>
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Ресурс</th><th>Описание</th><th>Ссылка</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>💻 Python.org</td>
+                    <td>Официальная документация (актуальная версия)</td>
+                    <td><a href="https://docs.python.org/3/" target="_blank" class="youtube-link">Перейти →</a></td>
+                </tr>
+                <tr>
+                    <td>🐍 Укус Питона</td>
+                    <td>Книга для начинающих "A Byte of Python"</td>
+                    <td><a href="https://coollib.net/b/751166-swaroop-chitlur-ukus-pitona" target="_blank" class="youtube-link">Читать →</a></td>
+                </tr>
+                <tr>
+                    <td>📘 Справочник Python</td>
+                    <td>Отличный ресурс на русском языке для новичков</td>
+                    <td><a href="https://docs-python.ru/tutorial/" target="_blank" class="youtube-link">Изучать →</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Блок с инструментами -->
+    <h2>🌐 Полезные онлайн-инструменты</h2>
+    <div class="card">
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li>🔹 <strong>Визуализатор кода (Python Tutor)</strong> — <a href="https://pythontutor.com/" target="_blank" class="youtube-link">pythontutor.com</a> (смотри, как работают циклы и функции шаг за шагом)</li>
+            <li>🔹 <strong>Онлайн редактор (Replit)</strong> — <a href="https://replit.com/" target="_blank" class="youtube-link">replit.com</a> (пиши код прямо в браузере без установки)</li>
+            <li>🔹 <strong>Облачные ноутбуки (Colab)</strong> — <a href="https://colab.research.google.com/" target="_blank" class="youtube-link">colab.research.google.com</a></li>
+        </ul>
+        <button class="alert-btn" onclick="window.open('https://replit.com/', '_blank')">💻 Открыть онлайн-компилятор прямо сейчас</button>
+    </div>
+
+    <!-- Сообщества -->
+    <h2>💬 Сообщества и чаты</h2>
+    <div class="card">
+        <ul style="margin-left: 1.5rem; line-height: 2;">
+            <li>🔹 <strong>Telegram-чат</strong> — <a href="https://t.me/python_ru" target="_blank" class="youtube-link">@python_ru</a> (русскоязычное сообщество)</li>
+            <li>🔹 <strong>Stack Overflow на русском</strong> — <a href="https://ru.stackoverflow.com/questions/tagged/python" target="_blank" class="youtube-link">Вопросы и ответы по Python</a></li>
+        </ul>
+    </div>
+
+    <!-- Чек-лист -->
+    <div class="card">
+        <h3>✅ Чек-лист для успеха:</h3>
+        <ul style="margin-left: 1.5rem; line-height: 1.8;">
+            <li>✔️ Решать минимум 1 задачу в день на Codewars или Stepik</li>
+            <li>✔️ Писать код руками, а не копировать</li>
+            <li>✔️ Учиться гуглить ошибки (это нормально для программиста!)</li>
+            <li>✔️ Делать маленький проект в конце каждой недели</li>
+        </ul>
+    </div>
+</div>
+
+<!-- НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ (такой же как на главной) -->
+<footer>
+    <div class="footer-col">
+        <h4>🐍 PythonStart — помощь новичкам</h4>
+        <p>Все страницы работают, меню кликабельно</p>
+        <p>Email: <a href="mailto:agushatv103@gmail.com">agushatv103@gmail.com</a></p>
+        <p>Тел: +7 (915) 127-95-88</p>
+        <div class="social-links">
+            <a href="https://discord.gg/G4xXUdQWPm" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                📱 Discord
+            </a>
+            <a href="https://vk.com/id1091749088" target="_blank" rel="noopener noreferrer" aria-label="VK">
+                🎯 VK
+            </a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">✨ Простой старт в программирование ✨</p>
+    </div>
+</footer>
+
+</body>
+</html>

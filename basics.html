@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonStart - Основы Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            color: #0c4a6e;
+        }
+        .navbar {
+            background: #0f172a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo h1 {
+            color: #fbbf24;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #1e293b;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-btn:hover {
+            background: #f59e0b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        h2 {
+            font-size: 2rem;
+            margin: 1.5rem 0 1rem;
+            border-left: 6px solid #f59e0b;
+            padding-left: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .code-block {
+            background: #1e293b;
+            color: #a5f3fc;
+            padding: 1rem;
+            border-radius: 16px;
+            font-family: monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            margin: 1rem 0;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #cbd5e1;
+            text-align: left;
+        }
+        th {
+            background: #f59e0b;
+            color: white;
+        }
+        .alert-btn {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 0.8rem;
+        }
+        
+        /* НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ — НЕ СЛИВАЕТСЯ (такой же как на главной) */
+        footer {
+            background: #1e3c4c;  /* насыщенный сине-зеленый */
+            color: #f0f9ff;       /* очень светлый текст для контраста */
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 4px solid #ffb347;  /* теплая полоска для разделения */
+            box-shadow: 0 -6px 14px rgba(0,0,0,0.08);
+        }
+        
+        .footer-col h4 {
+            color: #ffcd94;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .footer-col p {
+            margin: 0.4rem 0;
+            line-height: 1.5;
+        }
+        
+        .footer-col a {
+            color: #ffe0b5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        
+        .footer-col a:hover {
+            color: #ffb347;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin-top: 0.8rem;
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            background: #2a5f7a;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background: #ffa559;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #1e2f3e;
+        }
+        
+        @media (max-width: 700px) {
+            .nav-container { flex-direction: column; }
+            footer { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo"><h1>🐍 PythonStart</h1></div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">🏠 Главная</a>
+            <a href="basics.html" class="nav-btn">📘 Основы</a>
+            <a href="examples.html" class="nav-btn">💡 Примеры</a>
+            <a href="resources.html" class="nav-btn">📚 Ресурсы</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2>📘 Основы Python: переменные, условия, циклы</h2>
+    
+    <img src="maxresdefault (2).jpg" alt="Python код" onerror="this.src='https://placehold.co/600x300/0f766e/white?text=Python+Basics'">
+
+    <div class="card">
+        <h3>🔤 Переменные</h3>
+        <div class="code-block">
+name = "Анна"      # строка<br>
+age = 25           # целое число<br>
+height = 1.68      # дробное<br>
+is_student = True  # булево
+        </div>
+        <button class="alert-btn" onclick="alert('Переменные хранят данные. Имя должно быть понятным!')">ℹ️ Подсказка</button>
+    </div>
+
+    <div class="card">
+        <h3>🔄 Условный оператор if</h3>
+        <div class="code-block">
+mark = 85<br>
+if mark >= 90:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Отлично")<br>
+elif mark >= 70:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Хорошо")<br>
+else:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Учись больше")
+        </div>
+        <div style="background-color: #f0f9ff; padding: 1rem; border-radius: 16px; margin-top: 1rem;">
+            <strong>🧠 Объяснение:</strong> Оператор <code>if</code> проверяет условие. Если оно истинно (True), выполняется блок кода под ним. <code>elif</code> (сокращение от else if) проверяет следующее условие, если предыдущее не сработало. <code>else</code> выполняется, если ни одно из условий не подошло.<br>
+            📌 <em>В примере:</em> при mark = 85 условие mark >= 90 — ложно, но mark >= 70 — истинно, поэтому выведется «Хорошо».
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🔁 Цикл for</h3>
+        <div class="code-block">
+for i in range(5):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(f"Шаг {i}")<br>
+<br>
+# цикл по списку<br>
+fruits = ["яблоко", "банан", "апельсин"]<br>
+for fruit in fruits:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(fruit)
+        </div>
+        <button class="alert-btn" onclick="alert('range(5) даст числа 0,1,2,3,4')">🔍 Объяснение</button>
+    </div>
+
+    <!-- Таблица операторов -->
+    <h2>📐 Таблица операторов сравнения</h2>
+    <div class="card">
+        <table>
+            <tr><th>Оператор</th><th>Значение</th><th>Пример</th></tr>
+            <tr><td>==</td><td>равно</td><td>5 == 5 → True</td></tr>
+            <tr><td>!=</td><td>не равно</td><td>3 != 4 → True</td></tr>
+            <tr><td>></td><td>больше</td><td>10 > 5 → True</td></tr>
+            <tr><td><</td><td>меньше</td><td>2 < 8 → True</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>📝 Список основных типов данных</h3>
+        <ul style="margin-left: 1.5rem;">
+            <li>int — целые числа (10, -5, 0)</li>
+            <li>float — дробные (3.14, 2.7)</li>
+            <li>str — строки ("Привет")</li>
+            <li>bool — True/False</li>
+        </ul>
+    </div>
+</div>
+
+<!-- НОВЫЙ КОНТРАСТНЫЙ ПОДВАЛ (такой же как на главной) -->
+<footer>
+    <div class="footer-col">
+        <h4>🐍 PythonStart — помощь новичкам</h4>
+        <p>Все страницы работают, меню кликабельно</p>
+        <p>Email: <a href="mailto:agushatv103@gmail.com">agushatv103@gmail.com</a></p>
+        <p>Тел: +7 (915) 127-95-88</p>
+        <div class="social-links">
+            <a href="https://discord.gg/G4xXUdQWPm" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                📱 Discord
+            </a>
+            <a href="https://vk.com/id1091749088" target="_blank" rel="noopener noreferrer" aria-label="VK">
+                🎯 VK
+            </a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.8;">✨ Простой старт в программирование ✨</p>
+    </div>
+</footer>
+
+</body>
+</html>
